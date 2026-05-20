@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RecordShopAPI.Tests/RecordShopAPI.Tests.csproj" />
+  <Project Path="RecordShopAPI.App/RecordShopAPI.App.csproj" />
+</Solution>
