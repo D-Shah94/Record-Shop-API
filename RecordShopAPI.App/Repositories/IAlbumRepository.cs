@@ -2,7 +2,7 @@
 
 namespace RecordShopAPI.App.Repositories
 {
-    public class IAlbumRepository
+    public interface IAlbumRepository
     {
         Task<IEnumerable><Album> GetAllAlbumsAsync();
         Task<Album?> GetAlbumIDAsync(int id);
