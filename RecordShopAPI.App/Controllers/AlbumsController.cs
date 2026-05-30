@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RecordShopAPI.App.Services;
+using RecordShopAPI.App.Models;
 
 namespace RecordShopAPI.App.Controllers
 {
@@ -14,6 +15,11 @@ namespace RecordShopAPI.App.Controllers
             _service = service;
         }
 
-        // Endpoints will be added incrementally 
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Album>>> GetAllAlbums()
+        {
+            var albums = await _service.GetAllAlbumsAsync();
+            return Ok(albums);
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using RecordShopAPI.App.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using RecordShopAPI.App.Data;
 using RecordShopAPI.App.Models;
 
 namespace RecordShopAPI.App.Repositories
@@ -12,9 +13,12 @@ namespace RecordShopAPI.App.Repositories
             _context = context;
         }
 
-        public Task<IEnumerable<Album>> GetAllAlbumsAsync() => throw new NotImplementedException();
+        public async Task<IEnumerable<Album>> GetAllAlbumsAsync()
+        {
+            return await _context.Albums.ToListAsync();
+        }
+
         public Task<Album?> GetAlbumByIdAsync(int id) => throw new NotImplementedException();
-        public Task<Album?> GetAlbumAsync(int id) => throw new NotImplementedException();
         public Task<Album> AddAlbumAsync(Album album) => throw new NotImplementedException();
         public Task<Album?> UpdateAlbumAsync(int id, Album album) => throw new NotImplementedException();
         public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();

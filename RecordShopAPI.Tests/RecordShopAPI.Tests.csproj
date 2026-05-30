@@ -20,11 +20,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RecordShopAPI.App\RecordShopAPI.App.csproj" />
+    <Using Include="NUnit.Framework" />
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="NUnit.Framework" />
+    <ProjectReference Include="..\RecordShopAPI.App\RecordShopAPI.App.csproj" />
   </ItemGroup>
 
 </Project>

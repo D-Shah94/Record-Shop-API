@@ -15,6 +15,8 @@ namespace RecordShopAPI.App.Models
         [StringLength(200)]
         public string Artist { get; set; } = string.Empty;
 
+        public int ReleaseYear { get; set; }
+
         [Required]
         [StringLength(100)]
         public string Genre {  get; set; } = string.Empty;
