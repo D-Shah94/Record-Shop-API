@@ -87,5 +87,37 @@ namespace RecordShopAPI.Tests.Controllers
             Assert.That(notFoundResult, Is.Not.Null);
             Assert.That(notFoundResult!.StatusCode, Is.EqualTo(404));
         }
+
+        [Test]
+        public async Task PostAlbum_WithValidAlbum_Returns201Created()
+        {
+            // Arrange
+            var album = new Album { Title = "Rumours", Artist = "Fleetwood Mac", Genre = "Rock", ReleaseYear = 1977, Stock = 10 };
+            _mockService.Setup(s => s.AddAlbumAsync(album)).ReturnsAsync(album);
+
+            // Act
+            var response = await _controller.PostAlbum(album);
+
+            // Assert
+            var createdResult = response.Result as CreatedAtActionResult;
+            Assert.That(createdResult, Is.Not.Null);
+            Assert.That(createdResult!.StatusCode, Is.EqualTo(201));
+        }
+
+        [Test]
+        public async Task PostAlbum_WithInvalidYear_ReturnsBadRequest()
+        {
+            // Arrange
+            var album = new Album { Title = "Bad Year", Artist = "Test", Genre = "Pop", ReleaseYear = 2999 };
+            _mockService.Setup(s => s.AddAlbumAsync(album)).ThrowsAsync(new ArgumentException("Release year 2999 is not valid."));
+
+            // Act
+            var response = await _controller.PostAlbum(album);
+
+            // Assert
+            var badRequest = response.Result as BadRequestObjectResult;
+            Assert.That(badRequest, Is.Not.Null);
+            Assert.That(badRequest!.StatusCode, Is.EqualTo(400));
+        }
     }
 }

@@ -32,5 +32,22 @@ namespace RecordShopAPI.App.Controllers
             }
             return Ok(album);
         }
+
+        [HttpPost]
+        public async Task<ActionResult<Album>> PostAlbum([FromBody] Album album)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                var created = await _service.AddAlbumAsync(album);
+                return CreatedAtAction(nameof(GetAlbumById), new { id = created.Id }, created);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }

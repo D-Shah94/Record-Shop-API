@@ -23,7 +23,16 @@ namespace RecordShopAPI.App.Services
             return await _repository.GetAlbumByIdAsync(id);
         }
 
-        public Task<Album> AddAlbumAsync(Album album) => throw new NotImplementedException();
+        public async Task<Album> AddAlbumAsync(Album album)
+        {
+            // Business rule: release year must be realistic
+            if (album.ReleaseYear < 1900 || album.ReleaseYear > DateTime.UtcNow.Year + 1)
+            {
+                throw new ArgumentException($"Release year {album.ReleaseYear} is not valid. Must be between 1900 and {DateTime.UtcNow.Year + 1}.");
+            }
+            return await _repository.AddAlbumAsync(album);
+        }
+
         public Task<Album?> UpdateAlbumAsync(int id, Album album) => throw new NotImplementedException();
         public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();
     }

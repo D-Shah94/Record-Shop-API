@@ -66,5 +66,32 @@ namespace RecordShopAPI.Tests.Services
             // Assert
             Assert.That(result, Is.Null);
         }
+
+        [Test]
+        public void AddAlbumAsync_WithFutureReleaseYear_ThrowsArgumentException()
+        {
+            // Arrange
+            var album = new Album { Title = "Future Sounds", Artist = "Nobody", Genre = "Pop", ReleaseYear = 2999 };
+
+            // Act & Assert
+            var ex = Assert.ThrowsAsync<ArgumentException>(async () => await _service.AddAlbumAsync(album));
+            Assert.That(ex!.Message, Does.Contain("2999"));
+        }
+
+        [Test]
+        public async Task AddAlbumAsync_WithValidAlbum_CallsRepositoryAndReturnsAlbum()
+        {
+            // Arrange
+            var album = new Album { Title = "Rumours", Artist = "Fleetwood Mac", Genre = "Rock", ReleaseYear = 1977, Stock = 10 };
+            _mockRepo.Setup(r => r.AddAlbumAsync(album)).ReturnsAsync(album);
+
+            // Act
+            var result = await _service.AddAlbumAsync(album);
+
+            // Assert
+            Assert.That(result.Title, Is.EqualTo("Rumours"));
+            // Verify the repository was actually called once
+            _mockRepo.Verify(r => r.AddAlbumAsync(album), Times.Once);
+        }
     }
 }
