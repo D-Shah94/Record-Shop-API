@@ -33,7 +33,11 @@ namespace RecordShopAPI.App.Services
             return await _repository.AddAlbumAsync(album);
         }
 
-        public Task<Album?> UpdateAlbumAsync(int id, Album album) => throw new NotImplementedException();
+        public async Task<Album?> UpdateAlbumAsync(int id, Album album)
+        {
+            return await _repository.UpdateAlbumAsync(id, album);
+        }
+
         public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();
     }
 }

@@ -85,5 +85,34 @@ namespace RecordShopAPI.Tests.Repositories
             Assert.That(result, Is.Null);
         }
 
+        [Test]
+        public async Task UpdateAlbumAsync_WhenAlbumExists_UpdatesAndReturnsAlbum()
+        {
+            using var context = CreateContext();
+            var album = new Album { Title = "Original Title", Artist = "Artist", Genre = "Rock", ReleaseYear = 2000, Stock = 5 };
+            context.Albums.Add(album);
+            await context.SaveChangesAsync();
+            var repo = new AlbumRepository(context);
+
+            var update = new Album { Title = "Updated Title", Artist = "Artist", Genre = "Rock", ReleaseYear = 2000, Stock = 10 };
+            var result = await repo.UpdateAlbumAsync(album.Id, update);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result!.Title, Is.EqualTo("Updated Title"));
+            Assert.That(result.Stock, Is.EqualTo(10));
+        }
+
+        [Test]
+        public async Task UpdateAlbumAsync_WhenAlbumDoesNotExist_ReturnsNull()
+        {
+            using var context = CreateContext();
+            var repo = new AlbumRepository(context);
+            var update = new Album { Title = "Ghost Album", Artist = "Nobody", Genre = "Pop", ReleaseYear = 2000 };
+
+            var result = await repo.UpdateAlbumAsync(999, update);
+
+            Assert.That(result, Is.Null);
+        }
+
     }
 }

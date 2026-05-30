@@ -49,5 +49,18 @@ namespace RecordShopAPI.App.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Album>> PutAlbum(int id, [FromBody] Album album)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var updated = await _service.UpdateAlbumAsync(id, album);
+            if (updated == null)
+                return NotFound(new { message = $"Album with ID {id} was not found." });
+
+            return Ok(updated);
+        }
     }
 }

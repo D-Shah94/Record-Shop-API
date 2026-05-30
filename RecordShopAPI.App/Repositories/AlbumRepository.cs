@@ -29,7 +29,22 @@ namespace RecordShopAPI.App.Repositories
             await _context.SaveChangesAsync();
             return album;
         }
-        public Task<Album?> UpdateAlbumAsync(int id, Album album) => throw new NotImplementedException();
+
+        public async Task<Album?> UpdateAlbumAsync(int id, Album album)
+        {
+            var existing = await _context.Albums.FindAsync(id);
+            if (existing == null) return null;
+
+            existing.Title = album.Title;
+            existing.Artist = album.Artist;
+            existing.ReleaseYear = album.ReleaseYear;
+            existing.Genre = album.Genre;
+            existing.Stock = album.Stock;
+
+            await _context.SaveChangesAsync();
+            return existing;
+        }
+
         public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();
 
 

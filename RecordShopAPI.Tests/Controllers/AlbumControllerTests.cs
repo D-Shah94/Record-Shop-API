@@ -119,5 +119,30 @@ namespace RecordShopAPI.Tests.Controllers
             Assert.That(badRequest, Is.Not.Null);
             Assert.That(badRequest!.StatusCode, Is.EqualTo(400));
         }
+
+        [Test]
+        public async Task PutAlbum_WhenAlbumExists_ReturnsOkWithUpdatedAlbum()
+        {
+            var album = new Album { Id = 1, Title = "Updated", Artist = "Artist", Genre = "Rock", ReleaseYear = 2000 };
+            _mockService.Setup(s => s.UpdateAlbumAsync(1, album)).ReturnsAsync(album);
+
+            var response = await _controller.PutAlbum(1, album);
+
+            var okResult = response.Result as OkObjectResult;
+            Assert.That(okResult, Is.Not.Null);
+            Assert.That(okResult!.StatusCode, Is.EqualTo(200));
+        }
+
+        [Test]
+        public async Task PutAlbum_WhenAlbumNotFound_Returns404()
+        {
+            var album = new Album { Id = 1, Title = "Ghost", Artist = "Nobody", Genre = "Pop", ReleaseYear = 2000 };
+            _mockService.Setup(s => s.UpdateAlbumAsync(1, album)).ReturnsAsync((Album?)null);
+
+            var response = await _controller.PutAlbum(1, album);
+
+            var notFound = response.Result as NotFoundObjectResult;
+            Assert.That(notFound, Is.Not.Null);
+        }
     }
 }
