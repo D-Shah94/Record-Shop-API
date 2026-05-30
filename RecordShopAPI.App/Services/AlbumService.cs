@@ -18,7 +18,11 @@ namespace RecordShopAPI.App.Services
             return await _repository.GetAllAlbumsAsync();
         }
 
-        public Task<Album?> GetAlbumByIdAsync(int id) => throw new NotImplementedException();
+        public async Task<Album?> GetAlbumByIdAsync(int id)
+        {
+            return await _repository.GetAlbumByIdAsync(id);
+        }
+
         public Task<Album> AddAlbumAsync(Album album) => throw new NotImplementedException();
         public Task<Album?> UpdateAlbumAsync(int id, Album album) => throw new NotImplementedException();
         public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();

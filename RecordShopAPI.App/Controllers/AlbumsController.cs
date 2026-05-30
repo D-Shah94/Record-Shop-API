@@ -21,5 +21,16 @@ namespace RecordShopAPI.App.Controllers
             var albums = await _service.GetAllAlbumsAsync();
             return Ok(albums);
         }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Album>> GetAlbumById(int id)
+        {
+            var album = await _service.GetAlbumByIdAsync(id);
+            if (album == null)
+            {
+                return NotFound(new { message = $"Album with ID {id} was not found." });
+            }
+            return Ok(album);
+        }
     }
 }

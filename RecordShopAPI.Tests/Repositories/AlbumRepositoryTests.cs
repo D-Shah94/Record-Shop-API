@@ -53,5 +53,37 @@ namespace RecordShopAPI.Tests.Repositories
 
         }
 
+        [Test]
+        public async Task GetAlbumByIdAsync_WhenAlbumExists_ReturnsAlbum()
+        {
+            // Arrange
+            using var context = CreateContext();
+            var album = new Album { Title = "Kind of Blue", Artist = "Miles Davis", Genre = "Jazz", ReleaseYear = 1959, Stock = 2 };
+            context.Albums.Add(album);
+            await context.SaveChangesAsync();
+            var repo = new AlbumRepository(context);
+
+            // Act
+            var result = await repo.GetAlbumByIdAsync(album.Id);
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result!.Title, Is.EqualTo("Kind of Blue"));
+        }
+
+        [Test]
+        public async Task GetAlbumByIdAsync_WhenAlbumDoesNotExist_ReturnsNull()
+        {
+            // Arrange
+            using var context = CreateContext();
+            var repo = new AlbumRepository(context);
+
+            // Act
+            var result = await repo.GetAlbumByIdAsync(999);
+
+            // Assert
+            Assert.That(result, Is.Null);
+        }
+
     }
 }

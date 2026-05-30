@@ -56,5 +56,36 @@ namespace RecordShopAPI.Tests.Controllers
             var albums = okResult!.Value as IEnumerable<Album>;
             Assert.That(albums, Is.Empty);
         }
+
+        [Test]
+        public async Task GetAlbumById_WhenAlbumExists_ReturnsOk()
+        {
+            // Arrange
+            var fakeAlbum = new Album { Id = 1, Title = "Kind of Blue", Artist = "Miles Davis", Genre = "Jazz" };
+            _mockService.Setup(s => s.GetAlbumByIdAsync(1)).ReturnsAsync(fakeAlbum);
+
+            // Act
+            var response = await _controller.GetAlbumById(1);
+
+            // Assert
+            var okResult = response.Result as OkObjectResult;
+            Assert.That(okResult, Is.Not.Null);
+            Assert.That(okResult!.StatusCode, Is.EqualTo(200));
+        }
+
+        [Test]
+        public async Task GetAlbumById_WhenAlbumNotFound_Returns404()
+        {
+            // Arrange
+            _mockService.Setup(s => s.GetAlbumByIdAsync(999)).ReturnsAsync((Album?)null);
+
+            // Act
+            var response = await _controller.GetAlbumById(999);
+
+            // Assert
+            var notFoundResult = response.Result as NotFoundObjectResult;
+            Assert.That(notFoundResult, Is.Not.Null);
+            Assert.That(notFoundResult!.StatusCode, Is.EqualTo(404));
+        }
     }
 }

@@ -38,5 +38,33 @@ namespace RecordShopAPI.Tests.Services
             Assert.That(result.Count(), Is.EqualTo(1));
             Assert.That(result.First().Title, Is.EqualTo("Rumours"));
         }
+
+        [Test]
+        public async Task GetAlbumByIdAsync_WhenAlbumExists_ReturnsAlbum()
+        {
+            // Arrange
+            var fakeAlbum = new Album { Id = 1, Title = "Kind of Blue", Artist = "Miles Davis", Genre = "Jazz" };
+            _mockRepo.Setup(r => r.GetAlbumByIdAsync(1)).ReturnsAsync(fakeAlbum);
+
+            // Act
+            var result = await _service.GetAlbumByIdAsync(1);
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result!.Title, Is.EqualTo("Kind of Blue"));
+        }
+
+        [Test]
+        public async Task GetAlbumByIdAsync_WhenAlbumNotFound_ReturnsNull()
+        {
+            // Arrange
+            _mockRepo.Setup(r => r.GetAlbumByIdAsync(99)).ReturnsAsync((Album?)null);
+
+            // Act
+            var result = await _service.GetAlbumByIdAsync(99);
+
+            // Assert
+            Assert.That(result, Is.Null);
+        }
     }
 }
