@@ -38,6 +38,9 @@ namespace RecordShopAPI.App.Services
             return await _repository.UpdateAlbumAsync(id, album);
         }
 
-        public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();
+        public async Task<bool> DeleteAlbumAsync(int id)
+        {
+            return await _repository.DeleteAlbumAsync(id);
+        }
     }
 }

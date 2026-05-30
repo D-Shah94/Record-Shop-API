@@ -62,5 +62,15 @@ namespace RecordShopAPI.App.Controllers
 
             return Ok(updated);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteAlbum(int id)
+        {
+            var success = await _service.DeleteAlbumAsync(id);
+            if (!success)
+                return NotFound(new { message = $"Album with ID {id} was not found." });
+
+            return NoContent();
+        }
     }
 }

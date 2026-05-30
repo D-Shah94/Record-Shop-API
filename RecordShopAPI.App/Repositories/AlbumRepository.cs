@@ -45,8 +45,14 @@ namespace RecordShopAPI.App.Repositories
             return existing;
         }
 
-        public Task<bool> DeleteAlbumAsync(int id) => throw new NotImplementedException();
+        public async Task<bool> DeleteAlbumAsync(int id)
+        {
+            var album = await _context.Albums.FindAsync(id);
+            if (album == null) return false;
 
-
+            _context.Albums.Remove(album);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }

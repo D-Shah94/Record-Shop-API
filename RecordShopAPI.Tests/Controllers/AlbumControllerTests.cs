@@ -144,5 +144,28 @@ namespace RecordShopAPI.Tests.Controllers
             var notFound = response.Result as NotFoundObjectResult;
             Assert.That(notFound, Is.Not.Null);
         }
+
+        [Test]
+        public async Task DeleteAlbum_WhenAlbumExists_Returns204NoContent()
+        {
+            _mockService.Setup(s => s.DeleteAlbumAsync(1)).ReturnsAsync(true);
+
+            var response = await _controller.DeleteAlbum(1);
+
+            var noContent = response as NoContentResult;
+            Assert.That(noContent, Is.Not.Null);
+            Assert.That(noContent!.StatusCode, Is.EqualTo(204));
+        }
+
+        [Test]
+        public async Task DeleteAlbum_WhenAlbumNotFound_Returns404()
+        {
+            _mockService.Setup(s => s.DeleteAlbumAsync(999)).ReturnsAsync(false);
+
+            var response = await _controller.DeleteAlbum(999);
+
+            var notFound = response as NotFoundObjectResult;
+            Assert.That(notFound, Is.Not.Null);
+        }
     }
 }

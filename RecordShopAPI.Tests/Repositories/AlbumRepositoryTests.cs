@@ -114,5 +114,31 @@ namespace RecordShopAPI.Tests.Repositories
             Assert.That(result, Is.Null);
         }
 
+        [Test]
+        public async Task DeleteAlbumAsync_WhenAlbumExists_RemovesAndReturnsTrue()
+        {
+            using var context = CreateContext();
+            var album = new Album { Title = "To Be Deleted", Artist = "Artist", Genre = "Rock", ReleaseYear = 2000, Stock = 1 };
+            context.Albums.Add(album);
+            await context.SaveChangesAsync();
+            var repo = new AlbumRepository(context);
+
+            var result = await repo.DeleteAlbumAsync(album.Id);
+
+            Assert.That(result, Is.True);
+            var found = await context.Albums.FindAsync(album.Id);
+            Assert.That(found, Is.Null);
+        }
+
+        [Test]
+        public async Task DeleteAlbumAsync_WhenAlbumDoesNotExist_ReturnsFalse()
+        {
+            using var context = CreateContext();
+            var repo = new AlbumRepository(context);
+
+            var result = await repo.DeleteAlbumAsync(999);
+
+            Assert.That(result, Is.False);
+        }
     }
 }
