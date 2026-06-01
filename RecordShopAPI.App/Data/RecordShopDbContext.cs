@@ -7,7 +7,6 @@ namespace RecordShopAPI.App.Data
     {
         public RecordShopDbContext(DbContextOptions<RecordShopDbContext> options) : base(options)
         {
-
         }
 
         public DbSet<Album> Albums { get; set; }
